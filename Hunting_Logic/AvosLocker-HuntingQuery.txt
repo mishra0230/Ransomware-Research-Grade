@@ -1,0 +1,30 @@
+------------------------------------------------------------------------------------------------------------
+Detect file creation or modification with .avos* extensions
+------------------------------------------------------------------------------------------------------------
+DeviceFileEvents
+| where FileName endswith ".avos"
+   or FileName endswith ".avos2"
+   or FileName endswith ".avos2j"
+
+------------------------------------------------------------------------------------------------------------
+High-Signal Variant (SOC-ready)
+------------------------------------------------------------------------------------------------------------
+
+DeviceFileEvents
+| where ActionType in ("FileCreated", "FileModified")
+| where FileName has_any (".avos", ".avos2", ".avos2j")
+| summarize EncryptedFileCount = count()
+          by DeviceName, InitiatingProcessFileName, bin(Timestamp, 5m)
+| where EncryptedFileCount > 20
+
+
+------------------------------------------------------------------------------------------------------------
+If you specifically want ransomware-style mass encryption context
+------------------------------------------------------------------------------------------------------------
+DeviceFileEvents
+| where ActionType in ("FileCreated", "FileModified")
+| where FileName has_any (".avos", ".avos2", ".avos2j")
+| project Timestamp, DeviceName, FileName, FolderPath,
+          InitiatingProcessFileName,
+          InitiatingProcessCommandLine,
+          InitiatingProcessParentFileName

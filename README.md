@@ -1,2 +1,50 @@
 # Ransomware-Research-Grade
-Ransomware Threat Intelligence Report
+
+common query based on ransomware behavior.
+Shadow Copy Deletion via vssadmin or wmic
+
+DeviceProcessEvents
+| where FileName in~ ("vssadmin.exe", "wmic.exe")
+| where
+    (
+        FileName =~ "vssadmin.exe"
+        and ProcessCommandLine has_all ("shadows", "delete", "/quiet")
+    )
+    or
+    (
+        FileName =~ "wmic.exe"
+        and ProcessCommandLine has_all ("shadowcopy", "delete")
+    )
+
+If attackers rename the binary but keep command-line behavior:
+
+DeviceProcessEvents
+| where ProcessCommandLine has_any ("vssadmin", "wmic")
+| where
+    (ProcessCommandLine has_all ("shadows", "delete", "/quiet"))
+    or
+    (ProcessCommandLine has_all ("shadowcopy", "delete"))
+
+
+High-Signal SOC Version (Recommended)
+DeviceProcessEvents
+| where ProcessCommandLine has_any ("vssadmin", "wmic")
+| where
+    ProcessCommandLine has_all ("shadows", "delete")
+| project Timestamp, DeviceName, AccountName,
+          FileName, ProcessCommandLine,
+          InitiatingProcessFileName,
+          InitiatingProcessCommandLine
+
+
+MITRE ATT&CK Mapping
+
+T1490 – Inhibit System Recovery
+T1486 – Data Encrypted for Impact (ransomware pre-encryption stage)
+
+Based on the Ransomware Threat Intelligence Report, this repository contains information on detection and hunting queries that might assist in identifying and avoiding these novel threats.
+
+- AvosLocker Ransomware
+
+
+
