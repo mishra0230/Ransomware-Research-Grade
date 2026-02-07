@@ -44,7 +44,7 @@ T1486 – Data Encrypted for Impact (ransomware pre-encryption stage)
 
 Based on the Ransomware Threat Intelligence Report, this repository contains information on detection and hunting queries that might assist in identifying and avoiding these novel threats.
 
-- AvosLocker Ransomware
+- AvosLocker Ransomware - https://medium.com/@raviprakashmishra_26632/ransomware-threat-intelligence-report-avoslocker-a3a7693f5a82?postPublishedType=initial
 
 
 
