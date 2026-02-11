@@ -30,6 +30,7 @@
 
 
 **High-Signal SOC Version (Recommended)**
+
 	DeviceProcessEvents
 	| where ProcessCommandLine has_any ("vssadmin", "wmic")
 	| where
@@ -40,7 +41,7 @@
 			  InitiatingProcessCommandLine
 
 
-# MITRE ATT&CK Mapping
+# MITRE ATT&CK Mapping (above query)
 
 	●	T1490 – Inhibit System Recovery
 	
